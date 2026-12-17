@@ -134,7 +134,7 @@ wbuild() {
 	_fw_apply_profile "${profile}" "${model}" || return
 	_fw_validate_profile || return
 	FW_WEST_EXTRA_ARGS=("${args[@]}")
-	local -a cmake_args=("-DCONF_FILE=${FW_CONF_FILE}" "-DDTC_OVERLAY_FILE=${FW_DTC_OVERLAY_FILE}" "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON")
+	local -a cmake_args=("-DCONF_FILE=${FW_CONF_FILE}" "-DDTC_OVERLAY_FILE=${FW_DTC_OVERLAY_FILE}")
 	[ -n "${FW_EXTRA_CONF_FILE}" ] && cmake_args+=("-DEXTRA_CONF_FILE=${FW_EXTRA_CONF_FILE}")
 	[ -n "${FW_EXTRA_DTC_OVERLAY_FILE}" ] && cmake_args+=("-DEXTRA_DTC_OVERLAY_FILE=${FW_EXTRA_DTC_OVERLAY_FILE}")
 	[ -n "${FW_BOARD_ROOT:-}" ] && cmake_args+=("-DBOARD_ROOT=${FW_BOARD_ROOT}")
